@@ -1,0 +1,101 @@
+<section class="space-y-6">
+  <!-- Header: Título, Subtítulo y Botones -->
+  <header class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex-1 min-w-[180px]">
+      <h1 class="text-2xl font-semibold text-black">Reportes y Métricas</h1>
+      <p class="mt-2 text-base text-[#62748e]">Análisis de datos operacionales y métricas de rendimiento</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" class="inline-flex items-center gap-2 rounded-lg bg-[#1E40AF] px-4 py-2 text-base font-medium text-white hover:bg-blue-900 transition-colors">
+        <img src="/assets/ui/reportes/chart.svg" alt="" class="h-4 w-4" />
+        Generar Gráfico
+      </button>
+      <button type="button" class="inline-flex items-center gap-2 rounded-lg bg-[#E17100] px-4 py-2 text-base font-medium text-white hover:bg-amber-700 transition-colors">
+        <img src="/assets/ui/reportes/export.svg" alt="" class="h-4 w-4" />
+        Exportar
+      </button>
+    </div>
+  </header>
+
+  <!-- Cards de Métricas -->
+  <section class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    @for (metric of metrics(); track metric.title) {
+      <article class="bg-white rounded-xl border border-slate-100 shadow-sm p-6 relative">
+        <div class="flex items-start justify-between">
+          <div class="space-y-1">
+            <p class="text-sm font-medium text-[#62748e]">{{ metric.title }}</p>
+            <p class="text-4xl font-bold text-black leading-10">{{ metric.value }}</p>
+            <div class="flex items-center gap-2 text-sm font-medium text-[#364153]">
+              <span>Meta: {{ metric.goal }}</span>
+              <span [class]="metric.deltaClass">{{ metric.delta }}</span>
+            </div>
+          </div>
+          <div class="rounded-lg p-3" [class]="metric.iconBgClass">
+            <img [src]="metric.icon" [alt]="metric.title" class="h-6 w-6" />
+          </div>
+        </div>
+      </article>
+    }
+  </section>
+
+  <!-- Filtros -->
+  <section class="bg-white rounded-xl border border-white shadow-sm p-7">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-[#364153]" for="fecha-inicio">Fecha Inicio</label>
+        <input
+          id="fecha-inicio"
+          type="date"
+          class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-[#364153]" for="fecha-fin">Fecha Fin</label>
+        <input
+          id="fecha-fin"
+          type="date"
+          class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-[#364153]" for="area">Área</label>
+        <select
+          id="area"
+          class="w-full rounded-lg border-0 bg-gray-100 px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+        >
+          <option value="">Todas las áreas</option>
+          <option value="planta">Planta</option>
+          <option value="rajo">Rajo</option>
+          <option value="mantencion">Mantención</option>
+        </select>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-[#364153]" for="periodo">Periodo</label>
+        <select
+          id="periodo"
+          class="w-full rounded-lg border-0 bg-gray-100 px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+        >
+          <option value="mensual">Mensual</option>
+          <option value="semanal">Semanal</option>
+          <option value="anual">Anual</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gráfico: Tendencia Histórica -->
+  <section class="bg-white rounded-xl border border-slate-100 shadow-sm p-6 min-h-[400px]">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-lg font-semibold text-[#364153]">Tendencia Histórica</h2>
+      <button type="button" class="p-2 rounded hover:bg-gray-100">
+        <img src="/assets/ui/reportes/download.svg" alt="Descargar" class="h-5 w-5" />
+      </button>
+    </div>
+    <div class="flex items-center justify-center h-80 text-gray-400">
+      <p class="text-sm">El gráfico se mostrará aquí</p>
+    </div>
+  </section>
+</section>

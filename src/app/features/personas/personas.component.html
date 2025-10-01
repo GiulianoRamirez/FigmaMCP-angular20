@@ -1,0 +1,92 @@
+<section class="space-y-8">
+  <header class="space-y-2">
+    <h1 class="text-2xl font-semibold text-[#364153]">Gestión de Personas</h1>
+    <p class="text-base text-[#364153]">Administra trabajadores, roles y disponibilidad</p>
+  </header>
+
+  <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+    <div class="flex flex-wrap gap-4">
+      <div class="flex-1 min-w-[220px]">
+        <label class="block text-sm font-medium text-[#364153] mb-2" for="search">Buscar</label>
+        <input
+          id="search"
+          type="text"
+          class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+          placeholder="Nombre o email..."
+          [formControl]="filterForm.controls.search"
+        />
+      </div>
+
+      <div class="flex-1 min-w-[180px]">
+        <label class="block text-sm font-medium text-[#364153] mb-2" for="area">Área</label>
+        <select
+          id="area"
+          class="block w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+          [formControl]="filterForm.controls.area"
+        >
+          <option value="">Todas las áreas</option>
+          @for (area of areaOptions; track area) {
+            <option [value]="area">{{ area }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="flex-1 min-w-[180px]">
+        <label class="block text-sm font-medium text-[#364153] mb-2" for="location">Ubicación</label>
+        <select
+          id="location"
+          class="block w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+          [formControl]="filterForm.controls.location"
+        >
+          <option value="">Todas las ubicaciones</option>
+          @for (location of locationOptions; track location) {
+            <option [value]="location">{{ location }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="flex-1 min-w-[180px]">
+        <label class="block text-sm font-medium text-[#364153] mb-2" for="role">Rol</label>
+        <select
+          id="role"
+          class="block w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+          [formControl]="filterForm.controls.role"
+        >
+          <option value="">Todos los roles</option>
+          @for (role of roleOptions; track role) {
+            <option [value]="role">{{ role }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="flex-1 min-w-[180px]">
+        <label class="block text-sm font-medium text-[#364153] mb-2" for="status">Estado</label>
+        <select
+          id="status"
+          class="block w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 text-base text-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+          [formControl]="filterForm.controls.status"
+        >
+          <option value="">Todos los estados</option>
+          @for (status of statusOptions; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <p class="text-sm text-gray-700">{{ resultsLabel() }}</p>
+      <button type="button" class="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+        + Nuevo Trabajador
+      </button>
+    </div>
+  </section>
+
+  <section class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    @for (persona of filteredPersonas(); track persona.id) {
+      <app-person-card [persona]="persona" />
+    }
+  </section>
+</section>
+
+

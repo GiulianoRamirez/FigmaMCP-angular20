@@ -1,0 +1,63 @@
+<nav class="h-16 bg-white ring-1 ring-gray-200 shadow-sm flex items-center justify-between px-4 md:px-6">
+  <!-- Left side: Hamburger + Logo + Brand -->
+  <div class="flex items-center gap-1 md:gap-4">
+    <!-- Hamburger button (visible only on mobile/tablet) -->
+    <button 
+      type="button" 
+      (click)="onToggleSideMenu()"
+      class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+      aria-label="Toggle menu"
+    >
+      <img src="/assets/ui/navbar/hamburger.svg" alt="Menu" class="h-6 w-6" />
+    </button>
+    
+    <!-- Logo -->
+    <div class="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-[#193CB8] flex items-center justify-center shrink-0">
+      <img src="/assets/auth-login/logo.svg" alt="Logo" class="h-5 w-5 md:h-6 md:w-6" />
+    </div>
+    
+    <!-- Brand name and location -->
+    <div class="min-w-0">
+      <h1 class="text-xs md:text-base font-bold md:font-semibold text-[#364153] truncate">{{ brandName }}</h1>
+      <p class="text-[10px] md:text-xs text-[#364153] truncate">{{ brandLocation }}</p>
+    </div>
+  </div>
+
+  <!-- Right side: Notifications + User Menu -->
+  <div class="flex items-center gap-2 md:gap-3" data-navbar-menu>
+    <!-- Notification icon (opcional) -->
+    <button type="button" class="relative p-1 md:p-2 rounded-lg hover:bg-gray-100 hidden sm:block">
+      <img src="/assets/ui/navbar/notification.svg" alt="Notificaciones" class="h-5 w-5" />
+      <span class="absolute top-0 right-0 h-2 w-2 bg-red-600 rounded-full"></span>
+    </button>
+    
+    <!-- User avatar -->
+    <div class="h-5 w-5 md:h-8 md:w-8 rounded-full bg-[#193CB8] text-white flex items-center justify-center text-[10px] md:text-sm font-semibold">
+      {{ initials() }}
+    </div>
+    
+    <!-- User name (hidden on mobile) -->
+    <span class="hidden sm:block text-xs md:text-sm text-gray-700 max-w-[100px] truncate">{{ displayName() }}</span>
+    
+    <!-- Dropdown chevron -->
+    <button type="button" (click)="toggleUserMenu()" class="h-6 w-6 text-gray-600 shrink-0">
+      <img src="/assets/ui/navbar/menu-chevron.svg" alt="Opciones" class="h-3 w-3 md:h-4 md:w-4" />
+    </button>
+    
+    <!-- User dropdown menu -->
+    @if (isMenuOpen()) {
+      <div class="absolute right-2 md:right-4 top-14 bg-white ring-1 ring-gray-200 rounded-lg shadow-lg py-2 w-48 z-50">
+        <div class="px-4 py-2">
+          <p class="text-sm font-semibold text-gray-900">{{ displayName() }}</p>
+          <p class="text-xs text-gray-500">{{ displayEmail() }}</p>
+        </div>
+        <hr class="my-1" />
+        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Perfil</a>
+        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Configuración</a>
+        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Cerrar sesión</a>
+      </div>
+    }
+  </div>
+</nav>
+
+

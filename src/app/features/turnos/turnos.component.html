@@ -1,0 +1,92 @@
+<section class="space-y-6">
+  <!-- Título y Subtítulo -->
+  <header class="space-y-2">
+    <h1 class="text-2xl font-semibold text-[#374151]">Gestión de Turnos</h1>
+    <p class="text-base text-[#364153]">Planifica y administra los turnos de trabajo</p>
+  </header>
+
+  <!-- Filtros y Selector de Fecha -->
+  <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+    <div class="flex flex-wrap items-center justify-between gap-6">
+      <!-- Selector Día/Semana/Mes -->
+      <div class="bg-gray-200 rounded-lg p-1 flex items-center gap-4 h-11">
+        <button
+          type="button"
+          (click)="setView('day')"
+          [class]="viewMode() === 'day' ? 'bg-white shadow-sm' : ''"
+          class="px-5 py-2 text-sm font-medium text-[#374151] rounded-md transition-all"
+        >
+          Día
+        </button>
+        <button
+          type="button"
+          (click)="setView('week')"
+          [class]="viewMode() === 'week' ? 'bg-white shadow-sm text-[#1E40AF]' : ''"
+          class="px-5 py-2 text-sm font-medium text-[#374151] rounded-md transition-all"
+        >
+          Semana
+        </button>
+        <button
+          type="button"
+          (click)="setView('month')"
+          [class]="viewMode() === 'month' ? 'bg-white shadow-sm' : ''"
+          class="px-5 py-2 text-sm font-medium text-[#374151] rounded-md transition-all"
+        >
+          Mes
+        </button>
+      </div>
+
+      <!-- Navegación de Fecha -->
+      <div class="flex items-center gap-4">
+        <button type="button" (click)="previousPeriod()" class="p-1 rounded hover:bg-gray-100">
+          <img src="/assets/ui/turnos/arrow-left.svg" alt="Anterior" class="h-4 w-4" />
+        </button>
+        <span class="text-lg font-medium text-[#364153]">{{ currentPeriodLabel() }}</span>
+        <button type="button" (click)="nextPeriod()" class="p-1 rounded hover:bg-gray-100">
+          <img src="/assets/ui/turnos/arrow-right.svg" alt="Siguiente" class="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Instrucciones -->
+    <p class="mt-6 text-sm text-[#374151]">
+      Arrastra trabajadores desde la barra lateral al calendario para asignar turnos
+    </p>
+  </section>
+
+  <!-- Tabla de Turnos -->
+  <section class="bg-white rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse">
+        <thead>
+          <tr>
+            <th class="bg-gray-100 border-r border-b border-gray-300 px-4 py-4 text-sm font-medium text-[#364153] text-center rounded-tl-lg">
+              Horario
+            </th>
+            @for (day of weekDays(); track day) {
+              <th class="bg-gray-100 border-l border-b border-gray-300 px-4 py-4 text-sm font-medium text-[#364153] text-center"
+                  [class.rounded-tr-lg]="$last">
+                {{ day }}
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (shift of shifts(); track shift.time) {
+            <tr>
+              <td class="bg-gray-100 border-r border-b border-gray-300 px-3 py-6 text-sm font-medium text-[#364153] text-center"
+                  [class.rounded-bl-lg]="$last">
+                {{ shift.time }}
+              </td>
+              @for (day of weekDays(); track day) {
+                <td class="border-l border-b border-gray-300 px-6 py-8 text-xs text-[#364153] text-center">
+                  {{ shift.slots[day] || 'Disponible' }}
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

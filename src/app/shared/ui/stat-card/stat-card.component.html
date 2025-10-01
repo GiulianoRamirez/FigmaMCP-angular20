@@ -1,0 +1,19 @@
+<article class="bg-white ring-1 ring-gray-300 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.1),0_1px_2px_rgba(15,23,42,0.06)] p-6 flex justify-between items-start">
+  <div class="space-y-4">
+    <header class="space-y-1">
+      <p class="text-sm font-medium text-[#364153] tracking-tight">{{ title }}</p>
+      <p class="text-4xl font-bold text-[#1C293B]">{{ value }}</p>
+    </header>
+    @if (delta) {
+      <p class="text-sm font-medium" [class]="deltaClass">{{ delta }}</p>
+    }
+  </div>
+
+  @if (iconSrc) {
+    <div class="rounded-xl p-3 shrink-0" [class]="iconBgClass">
+      <img [src]="iconSrc" [alt]="iconAlt" class="h-6 w-6" />
+    </div>
+  }
+</article>
+
+

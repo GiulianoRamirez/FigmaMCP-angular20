@@ -1,0 +1,29 @@
+<aside class="w-64 bg-white ring-1 ring-gray-200 h-full p-6 flex flex-col gap-10 overflow-y-auto">
+  <nav class="flex flex-col gap-4">
+    @for (item of menuItems(); track item.path) {
+      <a
+        [routerLink]="item.path"
+        (click)="onMenuItemClick()"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: item.exact }"
+        class="group flex items-center gap-3 rounded-lg px-3 py-2 text-base font-semibold text-gray-700 hover:bg-blue-50 transition-colors border border-transparent"
+      >
+        <span class="relative flex items-center gap-3">
+          <span class="absolute -left-3 top-1 bottom-1 hidden w-1 rounded bg-[#1C398E] group-[.is-active]:block"></span>
+          <img [src]="'/assets/ui/sidemenu/' + item.icon + '.svg'" [alt]="item.label" class="h-5 w-5" />
+          <span class="group-[.is-active]:text-[#1C398E] group-[.is-active]:font-semibold">{{ item.label }}</span>
+        </span>
+      </a>
+    }
+  </nav>
+
+  <section class="bg-amber-100 border border-amber-400 rounded-lg p-4 text-amber-900 space-y-2">
+    <header class="flex items-center gap-2">
+      <img [src]="alert.icon" alt="Alerta" class="h-4 w-4" />
+      <h2 class="text-sm font-medium">{{ alert.title }}</h2>
+    </header>
+    <p class="text-xs leading-5">{{ alert.description }}</p>
+  </section>
+</aside>
+
+
